@@ -172,7 +172,6 @@ Grant the following REST API permissions to the Customer Web Portal User Group:
 | 35 | /SalesQuotes/Lines/CustomFields | GET |
 | 36 | /Sessions/Current | GET |
 | 37 | /SystemInfo | GET |
-| 38 | /DebtorCategory1Description | GET |
 | 39 | /SalesQuotes/{QuoteHistoryID}/Accept | POST |
 | 40 | /SalesQuotes/{QuoteHistoryID}/Decline | POST |
 

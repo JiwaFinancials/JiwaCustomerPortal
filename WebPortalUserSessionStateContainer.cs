@@ -119,8 +119,6 @@ namespace JiwaCustomerPortal
                     if (webPortalUserSession.AuthProvider != "credentials")
                     {
                         webPortalUserSession.IsAdminRole = debtorContactNameCustomerWebPortalRoleGETResponse.Roles.Contains("Admin");
-                        //Get debtor category 1 for this contact
-                        webPortalUserSession.DebtorCategory1Description = await JiwaAPI.GetAsync(new DebtorCategory1DescriptionGETRequest(), jiwaAPISessionId: jiwaAuthUserSession.Id);
 
                         // null these because not relevant for non-credential based auth, and we don't want to accidentally persist staff details in the browser's local storage when they are not relevant to the authentication method used.
                         webPortalUserSession.JiwaStaffID = null;
