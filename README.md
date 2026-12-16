@@ -174,6 +174,9 @@ Grant the following REST API permissions to the Customer Web Portal User Group:
 | 37 | /SystemInfo | GET |
 | 39 | /SalesQuotes/{QuoteHistoryID}/Accept | POST |
 | 40 | /SalesQuotes/{QuoteHistoryID}/Decline | POST |
+| 41 | /CustomerWebPortal/Events/Eligible | GET |
+| 42 | /CustomerWebPortal/Events/{EventID}/Sessions/{SessionID}/Register | POST |
+| 43 | /CustomerWebPortal/Events/{EventID}/Sessions/{SessionID}/Deregister | DELETE |
 
 If you are allowing staff members to login to the portal, the following permissions are also required for the Customer Web Portal User Group:
 | # | Route | Verb |
