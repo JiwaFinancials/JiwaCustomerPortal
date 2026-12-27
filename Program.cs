@@ -35,8 +35,7 @@ namespace JiwaCustomerPortal
             builder.Services.AddScoped(sp => new HttpClient
             {
                 BaseAddress = new Uri(sp.GetRequiredService<NavigationManager>().BaseUri)
-            });
-            builder.Services.AddScoped<JiwaCustomerPortal.Services.UploadPortalService>();
+            });            
 
             // We want to read some config settings and we should wait until thats' finished before proceediing
             // if it fails, it will throw an exception and we'll not be able to start - which is what we want because
@@ -74,9 +73,7 @@ namespace JiwaCustomerPortal
             builder.Services.AddScoped<BrowserService>();
 
             builder.Services.AddScoped<WebPortalUserSessionStateContainer>();
-            builder.Services.AddSingleton<Services.IntegrationAuthenticationResultProtector>();
             builder.Services.AddSingleton(TimeProvider.System);
-            builder.Services.AddSingleton<Services.IntegrationTickets>();
 
             var app = builder.Build();
 
