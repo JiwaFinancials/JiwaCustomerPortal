@@ -29,9 +29,7 @@ namespace JiwaCustomerPortal
                 sp.GetRequiredService<Services.StaffLoginAccess>());
 
             // HttpClient Factory Registration
-            //builder.Services.AddJsonApiClient(Config.JiwaAPIURL); TODO: Find a way for our static JiwaAPI class to use DI to get the JsonApiClient instead of creating it's own instances. The recommended way of using any HttpClient is by using a factory
-
-            builder.Services.Configure<UploadPortalOptions>(configuration.GetSection(UploadPortalOptions.SectionName));
+            //builder.Services.AddJsonApiClient(Config.JiwaAPIURL); TODO: Find a way for our static JiwaAPI class to use DI to get the JsonApiClient instead of creating it's own instances. The recommended way of using any HttpClient is by using a factory            
             builder.Services.AddScoped(sp => new HttpClient
             {
                 BaseAddress = new Uri(sp.GetRequiredService<NavigationManager>().BaseUri)
@@ -57,10 +55,7 @@ namespace JiwaCustomerPortal
             // Add services to the container.
             // Large browser uploads can take several minutes; the default JS interop timeout is too short for direct Azure uploads.
             builder.Services.AddRazorComponents()
-                .AddInteractiveServerComponents(options =>
-                {
-                    options.JSInteropDefaultCallTimeout = TimeSpan.FromMinutes(90);
-                });
+                .AddInteractiveServerComponents();
 
             // only used for the /downloadlicences route
             builder.Services.AddControllers();
@@ -72,8 +67,7 @@ namespace JiwaCustomerPortal
             // We also get from BrowserService the users date format and the Bootstrap version we're using (to display on the diagnostics page)
             builder.Services.AddScoped<BrowserService>();
 
-            builder.Services.AddScoped<WebPortalUserSessionStateContainer>();
-            builder.Services.AddSingleton(TimeProvider.System);
+            builder.Services.AddScoped<WebPortalUserSessionStateContainer>();            
 
             var app = builder.Build();
 
@@ -83,26 +77,11 @@ namespace JiwaCustomerPortal
                 app.UseExceptionHandler("/Error");
             }
 
-            app.Use(async (context, next) =>
-            {
-                if (context.Request.Path.StartsWithSegments("/integration/auth") ||
-                    context.Request.Path.StartsWithSegments("/integration/ticket"))
-                {
-                    context.Response.Headers.CacheControl = "no-store";
-                    context.Response.Headers.Pragma = "no-cache";
-                    context.Response.Headers["Referrer-Policy"] = "no-referrer";
-                }
-                await next();
-            });
-
             app.UseStaticFiles();
             app.UseAntiforgery();
 
             app.MapRazorComponents<App>()
-                .AddInteractiveServerRenderMode();
-
-            // only used for the /downloadlicences route
-            app.MapControllers();
+                .AddInteractiveServerRenderMode();            
 
             app.Run();
         }
